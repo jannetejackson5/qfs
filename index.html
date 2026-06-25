@@ -1167,4 +1167,1891 @@
       border: 1px solid rgba(55, 99, 179, 0.36);
       border-radius: 8px;
       background: rgba(1, 8, 24, 0.58);
-   
+    }
+
+    .modal-details strong {
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .modal-action {
+      width: 100%;
+    }
+
+    .receive-modal-card {
+      width: min(510px, 100%);
+      padding: 20px 24px 22px;
+      text-align: center;
+    }
+
+    .receive-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 30px;
+      height: 30px;
+      color: #1979ff;
+      border: 0;
+      background: transparent;
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      text-shadow: 0 0 12px rgba(25, 121, 255, 0.7);
+    }
+
+    .receive-label {
+      margin: 0 0 22px;
+      color: #1979ff;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .receive-asset {
+      display: inline-grid;
+      grid-template-columns: 70px auto;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 23px;
+      text-align: left;
+    }
+
+    .receive-coin-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      color: #fff;
+      border: 6px solid rgba(74, 176, 255, 0.95);
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(15, 77, 162, 0.98), rgba(2, 18, 54, 0.98));
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: 0 0 26px rgba(25, 121, 255, 0.6);
+    }
+
+    .receive-asset h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+
+    .receive-asset p,
+    .receive-instructions,
+    .address-label,
+    .scan-note,
+    .deposit-note p {
+      margin: 0;
+    }
+
+    .receive-asset p {
+      color: #b9c8e7;
+      font-size: 17px;
+      margin-top: 4px;
+    }
+
+    .receive-instructions {
+      color: #c5d0e8;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .address-label {
+      margin-top: 24px;
+      color: #1979ff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .address-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 46px;
+      align-items: center;
+      min-height: 48px;
+      margin-top: 9px;
+      color: #fff;
+      border: 1px solid rgba(38, 92, 183, 0.65);
+      border-radius: 6px;
+      background: rgba(5, 14, 36, 0.86);
+      box-shadow: inset 0 0 18px rgba(25, 121, 255, 0.08);
+    }
+
+    .address-box span {
+      overflow: hidden;
+      padding: 0 15px;
+      font-size: 13px;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .address-box button {
+      height: 100%;
+      color: #4b94ff;
+      border: 0;
+      border-left: 1px solid rgba(38, 92, 183, 0.55);
+      background: rgba(8, 22, 55, 0.8);
+      cursor: pointer;
+    }
+
+    .qr-frame {
+      width: 148px;
+      height: 148px;
+      margin: 20px auto 10px;
+      padding: 9px;
+      border: 1px solid rgba(33, 126, 255, 0.9);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 0 18px rgba(25, 121, 255, 0.8), 0 0 34px rgba(25, 121, 255, 0.36);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .scan-note {
+      color: #9cadc9;
+      font-size: 12px;
+    }
+
+    .deposit-note {
+      display: grid;
+      grid-template-columns: 35px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-top: 20px;
+      padding: 14px 17px;
+      color: #adc0e2;
+      border: 1px solid rgba(38, 92, 183, 0.65);
+      border-radius: 6px;
+      background: rgba(3, 16, 43, 0.8);
+      text-align: left;
+    }
+
+    .deposit-note span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+      color: #4a96ff;
+      border: 1px solid rgba(74, 150, 255, 0.6);
+      border-radius: 6px;
+    }
+
+    .deposit-note p {
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 1050px) {
+      .portal-shell {
+        grid-template-columns: 190px minmax(0, 1fr);
+      }
+
+      .dashboard {
+        padding: 32px 24px 18px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "liquidity"
+          "action"
+          "assets"
+          "support";
+        grid-template-rows: auto;
+        flex: 1;
+      }
+
+      .mini-status {
+        left: 16px;
+        right: 16px;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        background:
+          linear-gradient(180deg, rgba(1, 4, 15, 0.75), rgba(1, 4, 15, 0.96)),
+          url("background.png") center top / cover no-repeat,
+          #020611;
+      }
+
+      body::after {
+        background:
+          radial-gradient(circle at 74% 10%, rgba(22, 104, 255, 0.22), transparent 26%),
+          linear-gradient(180deg, rgba(1, 4, 15, 0.42), rgba(1, 4, 15, 0.95));
+      }
+
+      .portal-shell {
+        display: block;
+        min-height: 100vh;
+        padding-bottom: 82px;
+        overflow: visible;
+      }
+
+      .portal-shell::before {
+        opacity: 0.42;
+      }
+
+      .sidebar {
+        display: contents;
+      }
+
+      .brand {
+        position: relative;
+        z-index: 3;
+        display: inline-flex;
+        margin: 34px 0 16px clamp(22px, 4vw, 38px);
+      }
+
+      .brand-mark {
+        font-size: clamp(37px, 5vw, 48px);
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .mini-status {
+        display: none;
+      }
+
+      .nav-menu {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        border-top: 1px solid rgba(45, 78, 138, 0.42);
+        background: rgba(3, 12, 31, 0.92);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-item {
+        height: 58px;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: #8b95b2;
+        font-size: 0;
+      }
+
+      .nav-item:nth-child(n+3) {
+        display: none;
+      }
+
+      .nav-item:nth-child(1) span::before {
+        content: "Dashboard";
+      }
+
+      .nav-item:nth-child(2) span::before {
+        content: "Profile";
+      }
+
+      .nav-item span {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .nav-item span {
+        color: transparent;
+      }
+
+      .nav-item span::before {
+        color: #8b95b2;
+      }
+
+      .nav-item.active {
+        color: #2577ff;
+        background: rgba(12, 42, 91, 0.46);
+      }
+
+      .nav-item.active span::before {
+        color: #2577ff;
+      }
+
+      .nav-item img {
+        width: 21px;
+        height: 21px;
+      }
+
+      .dashboard {
+        padding: 0 clamp(22px, 4vw, 38px) 0;
+      }
+
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 16px;
+        margin: -2px 0 20px;
+        text-align: left;
+      }
+
+      .welcome p {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      .welcome h1 {
+        font-size: clamp(25px, 4.8vw, 34px);
+      }
+
+      .welcome h1::after,
+      .welcome::before {
+        content: none;
+      }
+
+      .welcome span {
+        margin: 10px 0 0;
+        max-width: none;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .welcome span::before {
+        display: none;
+      }
+
+      .secure-wrap {
+        position: absolute;
+        top: 34px;
+        right: clamp(22px, 4vw, 38px);
+        z-index: 4;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .secure {
+        gap: 9px;
+      }
+
+      .secure img {
+        width: 31px;
+        height: 31px;
+      }
+
+      .secure strong {
+        font-size: 10px;
+      }
+
+      .secure span {
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .qf-badge {
+        display: block;
+        width: 43px;
+        height: 43px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "action"
+          "liquidity"
+          "assets"
+          "test"
+          "support";
+        grid-template-rows: auto;
+        gap: 14px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .action-column {
+        display: contents;
+      }
+
+      .warning-strip {
+        grid-area: action;
+        min-height: 50px;
+        padding: 0 18px;
+        border-color: rgba(180, 132, 28, 0.45);
+        background: rgba(31, 28, 15, 0.72);
+        font-size: 13px;
+        order: 0;
+      }
+
+      .warning-strip span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .warning-strip img {
+        width: 24px;
+        height: 24px;
+      }
+
+      .panel,
+      .warning-strip {
+        border-radius: 9px;
+        background-color: rgba(2, 12, 31, 0.78);
+      }
+
+      .liquidity-panel {
+        padding: 28px 32px 21px;
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .liquidity-top strong {
+        font-size: clamp(45px, 8vw, 62px);
+      }
+
+      .liquidity-top img {
+        display: block;
+        width: clamp(120px, 20vw, 180px);
+        max-width: 34%;
+        margin-top: -18px;
+      }
+
+      .light-line {
+        margin: 22px 0 21px;
+      }
+
+      .balance-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .balance-row>div+div {
+        padding-left: 20px;
+        border-left: 1px solid rgba(51, 79, 126, 0.38);
+        border-top: 0;
+      }
+
+      .withdraw-btn {
+        min-height: 52px;
+      }
+
+      .assets-panel {
+        padding: 20px 22px 18px;
+      }
+
+      .section-title {
+        margin-bottom: 18px;
+      }
+
+      .asset-table-wrap {
+        overflow-x: auto;
+      }
+
+      .assets-table {
+        display: table;
+        min-width: 660px;
+        font-size: 12px;
+      }
+
+      .assets-table thead {
+        display: table-header-group;
+      }
+
+      .assets-table tbody {
+        display: table-row-group;
+      }
+
+      .assets-table tr {
+        display: table-row;
+        border-top: 0;
+        padding: 0;
+      }
+
+      .assets-table th {
+        font-size: 10px;
+      }
+
+      .assets-table td {
+        display: table-cell;
+        width: auto;
+        height: 38px;
+        padding: 5px 8px 5px 0;
+        border-top: 1px solid rgba(54, 78, 121, 0.3);
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      .assets-table td::before {
+        content: none;
+      }
+
+      .view-assets-btn {
+        display: block;
+        margin: 15px auto 0;
+        color: #247cff;
+        border: 0;
+        background: transparent;
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+      }
+
+      .test-panel {
+        grid-area: test;
+        padding: 22px 26px 20px;
+      }
+
+      .test-copy {
+        grid-template-columns: 70px 1fr;
+        gap: 18px;
+        padding-bottom: 12px;
+        border-bottom: 0;
+      }
+
+      .test-copy img {
+        width: 62px;
+        height: 62px;
+      }
+
+      .test-copy h2,
+      .support-panel h2 {
+        font-size: 16px;
+      }
+
+      .test-copy p,
+      .support-panel p {
+        max-width: 340px;
+        margin-top: 8px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .test-amount {
+        margin: 10px 0 15px 88px;
+      }
+
+      .primary-btn {
+        min-height: 46px;
+      }
+
+      .support-panel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 20px;
+      }
+
+      .support-head {
+        display: contents;
+      }
+
+      .support-head img {
+        width: 62px;
+        height: 62px;
+      }
+
+      .support-head h2 {
+        align-self: end;
+      }
+
+      .support-panel p {
+        grid-column: 2;
+        margin: -8px 0 0;
+      }
+
+      .outline-btn {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        width: auto;
+        min-width: 190px;
+        margin: 0;
+        padding: 0 24px;
+        color: #fff;
+        border-color: rgba(27, 229, 95, 0.6);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #13d85c, #07a93d);
+        box-shadow: 0 0 22px rgba(15, 210, 84, 0.28);
+      }
+
+      .outline-btn::before {
+        content: "☊";
+        margin-right: 10px;
+        color: #fff;
+      }
+
+      .agents-online,
+      .footer {
+        display: none;
+      }
+
+      .modal-layer {
+        align-items: center;
+        justify-items: center;
+        padding: 22px;
+      }
+
+      .login-screen {
+        padding: 28px 28px 24px;
+      }
+
+      .login-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 720px;
+        min-height: 0;
+        padding-top: 34px;
+      }
+
+      .login-hero {
+        min-height: 0;
+        padding-top: 0;
+      }
+
+      .login-bank-wrap {
+        width: 250px;
+        top: 44px;
+        right: 4%;
+      }
+
+      .login-card {
+        max-width: 620px;
+        width: 100%;
+        min-height: 0;
+        margin: 0 auto;
+      }
+
+      .feature-grid {
+        max-width: 620px;
+        margin: 42px auto 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        background:
+          linear-gradient(180deg, rgba(1, 4, 15, 0.72), rgba(1, 4, 15, 0.94)),
+          url("background.png") center top / cover no-repeat,
+          #020611;
+      }
+
+      body::after {
+        background:
+          radial-gradient(circle at 50% 13%, rgba(21, 103, 255, 0.24), transparent 28%),
+          linear-gradient(180deg, rgba(1, 4, 15, 0.64), rgba(1, 4, 15, 0.96));
+      }
+
+      .login-screen {
+        min-height: 100vh;
+        padding: 25px 28px 34px;
+      }
+
+      .login-header {
+        align-items: flex-start;
+      }
+
+      .login-brand {
+        gap: 10px;
+      }
+
+      .login-divider {
+        display: none;
+      }
+
+      .login-secure {
+        gap: 7px;
+        margin-top: 4px;
+      }
+
+      .login-secure img {
+        width: 30px;
+        height: 30px;
+      }
+
+      .login-secure strong {
+        font-size: 10px;
+      }
+
+      .login-secure span {
+        font-size: 11px;
+      }
+
+      .login-layout {
+        display: block;
+        padding-top: 26px;
+      }
+
+      .login-hero {
+        display: grid;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .login-bank-wrap {
+        position: static;
+        width: 210px;
+        margin: 0 auto 12px;
+      }
+
+      .login-overline {
+        font-size: 28px;
+        line-height: 1.08;
+      }
+
+      .login-hero h1 {
+        font-size: clamp(49px, 13vw, 61px);
+      }
+
+      .login-line {
+        width: 48px;
+        height: 2px;
+        margin: 18px auto 18px;
+      }
+
+      .login-tagline {
+        max-width: 345px;
+        color: #c4cede;
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 22px;
+      }
+
+      .login-copy {
+        display: none;
+      }
+
+      .login-card {
+        display: none;
+      }
+
+      .mobile-auth-actions {
+        display: block;
+        width: 100%;
+        margin: 0 auto 20px;
+        padding: 25px 24px;
+        border: 1px solid rgba(55, 88, 150, 0.42);
+        border-radius: 13px;
+        background: linear-gradient(180deg, rgba(3, 13, 34, 0.86), rgba(1, 8, 24, 0.94));
+      }
+
+      .login-open-btn {
+        min-height: 58px;
+      }
+
+      .mobile-auth-actions .auth-or {
+        margin: 22px 0;
+      }
+
+      .mobile-auth-actions .login-save-note {
+        display: block;
+        margin-top: 22px;
+        text-align: left;
+      }
+
+      .login-overline span {
+        display: none;
+      }
+
+      .feature-grid {
+        display: block;
+        width: 100%;
+        margin: 20px auto 0;
+        border: 1px solid rgba(55, 88, 150, 0.42);
+        border-radius: 13px;
+        background: rgba(3, 13, 34, 0.72);
+        overflow: hidden;
+      }
+
+      .feature-card {
+        position: relative;
+        grid-template-columns: 66px 1fr 18px;
+        min-height: 0;
+        padding: 18px 18px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .feature-card+.feature-card {
+        border-top: 1px solid rgba(55, 88, 150, 0.28);
+      }
+
+      .feature-card::after {
+        content: "›";
+        align-self: center;
+        color: #fff;
+        font-size: 34px;
+        line-height: 1;
+      }
+
+      .feature-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 25px;
+      }
+
+      .feature-card h2 {
+        font-size: 16px;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+      }
+
+      .login-footer {
+        display: none;
+      }
+
+      .auth-modal-layer {
+        align-items: center;
+        justify-items: center;
+      }
+
+      .portal-shell {
+        display: block;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        min-height: auto;
+        padding: 22px 26px 12px;
+        border-right: 0;
+        border-bottom: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .brand {
+        margin: 0;
+      }
+
+      .brand-mark {
+        font-size: 39px;
+      }
+
+      .nav-menu {
+        grid-template-columns: repeat(4, minmax(74px, 1fr));
+        gap: 8px;
+        order: 3;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .nav-item {
+        justify-content: center;
+        min-width: 74px;
+        height: 48px;
+        padding: 0 8px;
+        font-size: 10px;
+        gap: 6px;
+      }
+
+      .nav-item img {
+        width: 18px;
+        height: 18px;
+      }
+
+      .mini-status {
+        position: static;
+        order: 4;
+        min-height: auto;
+        margin: 0;
+        padding: 13px 15px;
+        background: rgba(2, 12, 31, 0.55);
+      }
+
+      .topbar,
+      .secure-wrap,
+      .liquidity-top,
+      .test-copy {
+        align-items: flex-start;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .dashboard {
+        padding: 2px 26px 28px;
+      }
+
+      .welcome {
+        display: grid;
+        justify-items: center;
+      }
+
+      .welcome::before {
+        content: "";
+        width: 165px;
+        height: 155px;
+        margin: 0 auto 5px;
+        background: url("bank-image-hologram.png") center / contain no-repeat;
+        filter: drop-shadow(0 0 24px rgba(23, 112, 255, 0.75));
+      }
+
+      .welcome p {
+        font-size: 28px;
+        line-height: 1.05;
+      }
+
+      .welcome h1 {
+        font-size: clamp(44px, 14vw, 58px);
+        line-height: 0.98;
+      }
+
+      .welcome h1::after {
+        content: " Portal";
+        color: #126cff;
+      }
+
+      .welcome span {
+        max-width: 300px;
+        margin: 22px 0 0;
+        color: #c7d2ea;
+        font-size: 16px;
+        line-height: 1.4;
+      }
+
+      .welcome span::before {
+        left: 50%;
+        top: -13px;
+        transform: translateX(-50%);
+        width: 48px;
+      }
+
+      .secure-wrap {
+        position: fixed;
+        top: 32px;
+        right: 24px;
+        gap: 8px;
+        z-index: 5;
+      }
+
+      .secure {
+        gap: 7px;
+      }
+
+      .secure img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .secure strong {
+        font-size: 9px;
+      }
+
+      .secure span {
+        font-size: 10px;
+      }
+
+      .qf-badge {
+        display: none;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .panel,
+      .warning-strip {
+        border-color: rgba(52, 96, 176, 0.5);
+        background: linear-gradient(180deg, rgba(2, 13, 34, 0.76), rgba(2, 8, 22, 0.88));
+      }
+
+      .liquidity-panel {
+        padding: 22px 22px 18px;
+      }
+
+      .liquidity-top img {
+        display: block;
+        width: 82px;
+        margin-top: -14px;
+      }
+
+      .test-copy {
+        grid-template-columns: 52px 1fr;
+      }
+
+      .test-copy img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .test-amount,
+      .support-panel p {
+        margin-left: 0;
+      }
+
+      .support-panel,
+      .assets-panel,
+      .test-panel {
+        padding: 20px;
+      }
+
+      .asset-table-wrap {
+        overflow: visible;
+      }
+
+      .assets-table,
+      .assets-table thead,
+      .assets-table tbody,
+      .assets-table tr,
+      .assets-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .assets-table thead {
+        display: none;
+      }
+
+      .assets-table tr {
+        padding: 12px 0;
+        border-top: 1px solid rgba(54, 78, 121, 0.3);
+      }
+
+      .assets-table tr:first-child {
+        border-top: 0;
+      }
+
+      .assets-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        height: auto;
+        padding: 4px 0;
+        border-top: 0;
+        font-size: 12px;
+        white-space: normal;
+        text-align: right;
+      }
+
+      .assets-table td::before {
+        content: attr(data-label);
+        color: #8fa3ce;
+        font-size: 10px;
+        font-weight: 900;
+        text-align: left;
+      }
+
+      .assets-table td:first-child {
+        justify-content: flex-start;
+        text-align: left;
+        margin-bottom: 5px;
+      }
+
+      .assets-table td:first-child::before {
+        content: "";
+        display: none;
+      }
+
+      .footer {
+        padding-bottom: 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .dashboard {
+        padding: 0 22px 28px;
+      }
+
+      .nav-menu {
+        grid-template-columns: repeat(4, minmax(72px, 1fr));
+      }
+
+      .balance-row {
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+
+      .balance-row>div+div {
+        padding: 18px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(51, 79, 126, 0.38);
+      }
+
+      .warning-strip {
+        font-size: 12px;
+        padding: 0 14px;
+      }
+
+      .brand-mark {
+        font-size: 36px;
+      }
+
+      .brand-subtitle {
+        font-size: 13px;
+      }
+
+      .secure-wrap {
+        right: 20px;
+      }
+
+      .secure span {
+        max-width: 118px;
+        white-space: normal;
+      }
+
+      .welcome::before {
+        width: 150px;
+        height: 140px;
+      }
+
+      .welcome p {
+        font-size: 25px;
+      }
+
+      .welcome h1 {
+        font-size: clamp(40px, 13vw, 52px);
+      }
+
+      .liquidity-top strong {
+        font-size: 34px;
+      }
+
+      .modal-layer {
+        align-items: end;
+        padding: 14px;
+      }
+
+      .modal-card {
+        padding: 28px 20px 20px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .portal-shell {
+        display: block;
+        padding-bottom: 82px;
+      }
+
+      .sidebar {
+        display: contents;
+      }
+
+      .brand {
+        display: inline-flex;
+        margin: 30px 0 16px 22px;
+      }
+
+      .brand-mark {
+        font-size: 39px;
+      }
+
+      .nav-menu {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        padding: 0 0 env(safe-area-inset-bottom);
+        overflow: visible;
+        border-top: 1px solid rgba(45, 78, 138, 0.42);
+        background: rgba(3, 12, 31, 0.92);
+        backdrop-filter: blur(16px);
+      }
+
+      .nav-item,
+      .nav-item.active {
+        min-width: 0;
+        height: 58px;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 0;
+      }
+
+      .nav-item:nth-child(n+3) {
+        display: none;
+      }
+
+      .nav-item:nth-child(1) span::before {
+        content: "Dashboard";
+      }
+
+      .nav-item:nth-child(2) span::before {
+        content: "Profile";
+      }
+
+      .nav-item span {
+        font-size: 12px;
+        color: transparent;
+      }
+
+      .nav-item span::before {
+        color: #8b95b2;
+      }
+
+      .nav-item.active {
+        background: rgba(12, 42, 91, 0.46);
+      }
+
+      .nav-item.active span::before {
+        color: #2577ff;
+      }
+
+      .mini-status {
+        display: none;
+      }
+
+      .dashboard {
+        padding: 0 22px;
+      }
+
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+        margin: 24px 0 18px;
+        text-align: left;
+      }
+
+      .welcome {
+        display: block;
+      }
+
+      .welcome::before,
+      .welcome h1::after,
+      .welcome span::before {
+        content: none;
+        display: none;
+      }
+
+      .welcome p {
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.25;
+        text-align: left;
+      }
+
+      .welcome h1 {
+        width: 100%;
+        font-size: 30px;
+        line-height: 1.05;
+        text-align: left;
+      }
+
+      .welcome span {
+        width: 100%;
+        max-width: none;
+        margin: 9px 0 0;
+        font-size: 13px;
+        line-height: 1.35;
+        text-align: left;
+      }
+
+      .secure-wrap {
+        position: fixed;
+        top: 32px;
+        right: 22px;
+        gap: 12px;
+        z-index: 12;
+      }
+
+      .qf-badge {
+        display: block;
+        width: 42px;
+        height: 42px;
+      }
+
+      .content-grid {
+        grid-template-areas:
+          "action"
+          "liquidity"
+          "assets"
+          "test"
+          "support";
+        gap: 14px;
+      }
+
+      .action-column {
+        display: contents;
+      }
+
+      .liquidity-top img {
+        display: block;
+      }
+
+      .balance-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .balance-row>div+div {
+        padding: 0 0 0 20px;
+        border-left: 1px solid rgba(51, 79, 126, 0.38);
+        border-top: 0;
+      }
+
+      .asset-table-wrap {
+        overflow-x: auto;
+      }
+
+      .assets-table {
+        display: table;
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+        font-size: 9px;
+      }
+
+      .assets-table thead {
+        display: table-header-group;
+      }
+
+      .assets-table tbody {
+        display: table-row-group;
+      }
+
+      .assets-table tr {
+        display: table-row;
+        padding: 0;
+      }
+
+      .assets-table td {
+        display: table-cell;
+        width: auto;
+        height: 34px;
+        padding: 4px 4px 4px 0;
+        border-top: 1px solid rgba(54, 78, 121, 0.3);
+        text-align: left;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .assets-table td::before {
+        content: none;
+      }
+
+      .test-amount {
+        margin-left: 88px;
+      }
+
+      .test-panel {
+        grid-area: test;
+      }
+
+      .support-panel {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 16px;
+      }
+
+      .support-head {
+        display: contents;
+      }
+
+      .support-panel p {
+        grid-column: 2;
+        margin: -8px 0 0;
+      }
+
+      .outline-btn {
+        grid-column: 1 / -1;
+        justify-self: end;
+        min-width: 190px;
+      }
+
+      .modal-layer {
+        align-items: center;
+        justify-items: center;
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .dashboard {
+        padding: 0 22px;
+      }
+
+      .warning-strip {
+        min-height: 44px;
+      }
+
+      .liquidity-panel {
+        padding: 24px 26px 18px;
+      }
+
+      .liquidity-top strong {
+        font-size: clamp(43px, 11vw, 54px);
+      }
+
+      .liquidity-top img {
+        width: 118px;
+      }
+
+      .support-panel {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+
+      .outline-btn {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        min-width: 0;
+        padding: 0 18px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .support-panel {
+        grid-template-columns: 78px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px 18px;
+        padding: 22px 20px;
+      }
+
+      .support-head {
+        display: contents;
+      }
+
+      .support-head img {
+        width: 64px;
+        height: 64px;
+        padding: 10px;
+        border-radius: 999px;
+        clip-path: none;
+        object-fit: contain;
+        background: radial-gradient(circle, rgba(19, 74, 154, 0.9), rgba(3, 18, 49, 0.96));
+        filter: none;
+        box-shadow: 0 0 22px rgba(22, 112, 255, 0.35);
+      }
+
+      .support-head h2 {
+        grid-column: 2;
+        margin: 0;
+        align-self: end;
+        font-size: 18px;
+        line-height: 1.15;
+      }
+
+      .support-panel p {
+        grid-column: 2;
+        margin: -6px 0 0;
+        max-width: 100%;
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .outline-btn {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        justify-self: end;
+        width: min(100%, 280px);
+        min-width: 0;
+        min-height: 48px;
+        padding: 0 22px;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="auth-locked">
+  <section class="login-screen" aria-label="QFS Portal login">
+    <header class="login-header">
+      <a class="login-brand" href="#" aria-label="QFS Portal home">
+        <span class="brand-mark">QFS</span>
+        <span class="login-divider"></span>
+        <span class="brand-subtitle">PORTAL</span>
+      </a>
+
+      <div class="login-secure">
+        <img src="secure-icon.png" alt="" />
+        <div>
+          <strong>SECURE CONNECTION</strong>
+          <span>256-bit SSL Encrypted</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="login-layout">
+      <section class="login-hero">
+        <div class="login-bank-wrap">
+          <img src="bank-image-hologram.png" alt="" class="login-bank" />
+        </div>
+        <p class="login-overline">Welcome to your <span>official</span></p>
+        <h1>QFS <span>Portal</span></h1>
+        <div class="login-line"></div>
+        <p class="login-tagline">Quantum Encryption. Instant Transfer. Total Anonymity.</p>
+        <p class="login-copy">The next generation financial portal built for speed, security, and total privacy.</p>
+
+        <div class="mobile-auth-actions">
+          <button class="primary-btn login-open-btn" type="button" data-auth-open>
+            LOGIN TO QFS PORTAL
+          </button>
+          <div class="auth-or"><span></span>OR<span></span></div>
+          <button class="register-btn" type="button">
+            REGISTER NEW QFS ACCOUNT
+          </button>
+          <p class="login-save-note">
+            For new users, make sure to save your details. You will need them to access your account.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">▣</span>
+            <div>
+              <h2>Quantum Encryption</h2>
+              <p>Military-grade quantum encryption keeps your data and assets secure.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">ϟ</span>
+            <div>
+              <h2>Instant Transfer</h2>
+              <p>Experience real-time transactions with zero delays or waiting.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">∞</span>
+            <div>
+              <h2>Total Anonymity</h2>
+              <p>Your identity stays private. We don't track. We don't store. You're in control.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">◎</span>
+            <div>
+              <h2>Global Access</h2>
+              <p>Access your account anytime, anywhere in the world.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="login-card" aria-label="Login form">
+        <div class="login-user-icon">●</div>
+        <h2>Welcome Back</h2>
+        <p>Login to access your QFS account</p>
+        <form class="auth-form" data-auth-form novalidate>
+          <label>
+            Email or QFS ID
+            <span class="input-shell">
+              <span aria-hidden="true">□</span>
+              <input type="text" name="username" autocomplete="username" placeholder="Enter your email or QFS ID" />
+            </span>
+          </label>
+          <label>
+            Password
+            <span class="input-shell">
+              <span aria-hidden="true">⌕</span>
+              <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" />
+            </span>
+          </label>
+          <a class="forgot-link" href="#">Forgot Password?</a>
+          <p class="auth-error" data-auth-error role="alert"></p>
+          <button class="primary-btn login-submit" type="submit">LOGIN TO QFS PORTAL</button>
+        </form>
+        <div class="auth-or"><span></span>OR<span></span></div>
+        <button class="register-btn" type="button">
+          <span aria-hidden="true">♙</span>
+          REGISTER NEW QFS ACCOUNT
+        </button>
+        <p class="login-save-note">
+          <span aria-hidden="true">⌕</span>
+          For new users, make sure to save your details. You will need them to access your account.
+        </p>
+      </aside>
+    </div>
+
+    <footer class="login-footer">
+      <span aria-hidden="true">♢</span>
+      © 2026 QFS Portal. All rights reserved.
+    </footer>
+  </section>
+
+  <div class="portal-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#" aria-label="QFS Portal home">
+        <img src="logo.png" alt="" class="brand-logo" />
+        <span class="brand-mark">QFS</span>
+        <span class="brand-subtitle">PORTAL</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a class="nav-item active" href="#">
+          <img src="dashboard-icon.png" alt="" />
+          <span>DASHBOARD</span>
+        </a>
+        <a class="nav-item" href="#">
+          <img src="send-icon.png" alt="" />
+          <span>SEND</span>
+        </a>
+        <a class="nav-item" href="#">
+          <img src="swap-icon.png" alt="" />
+          <span>SWAP</span>
+        </a>
+        <a class="nav-item" href="#">
+          <img src="receive-icon.png" alt="" />
+          <span>RECEIVE</span>
+        </a>
+      </nav>
+
+      <section class="mini-status" aria-label="System status">
+        <p>SYSTEM STATUS</p>
+        <strong><span></span>ONLINE</strong>
+        <small>All systems operational</small>
+      </section>
+    </aside>
+
+    <main class="dashboard">
+      <header class="topbar">
+        <div class="welcome">
+          <p>Welcome back,</p>
+          <h1>QFS Member</h1>
+          <span>Here’s an overview of your liquidity and required actions.</span>
+        </div>
+
+        <div class="secure-wrap">
+          <div class="secure">
+            <img src="secure-icon.png" alt="" />
+            <div>
+              <strong>SECURE CONNECTION</strong>
+              <span>256-bit SSL Encrypted</span>
+            </div>
+          </div>
+          <img src="QF-icon.png" alt="QF" class="qf-badge" />
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <article class="panel liquidity-panel">
+          <div>
+            <p class="eyebrow">TOTAL LIQUIDITY</p>
+            <div class="liquidity-top">
+              <strong>$57,472,900</strong>
+              <img src="bank-image-hologram.png" alt="" />
+            </div>
+            <div class="light-line"></div>
+          </div>
+
+          <div class="balance-row">
+            <div>
+              <span>AVAILABLE</span>
+              <strong class="blue">$0</strong>
+            </div>
+            <div>
+              <span>LOCKED <b aria-hidden="true">⌕</b></span>
+              <strong>$57,472,900</strong>
+            </div>
+          </div>
+
+          <button class="withdraw-btn" type="button" data-modal-target="withdrawModal">
+            <span aria-hidden="true">⌕</span>
+            WITHDRAW
+          </button>
+          <p class="tiny-note">Withdrawals are locked due to unavailable balance.</p>
+        </article>
+
+        <section class="action-column">
+          <div class="warning-strip">
+            <img src="action-icon.png" alt="" />
+            <span>ACTION REQUIRED - TEST NOT COMPLETED</span>
+          </div>
+
+          <article class="panel test-panel">
+            <div class="test-copy">
+              <img src="test-deposit-icon.png" alt="" />
+              <div>
+                <h2>TEST DEPOSIT <span>NOT COMPLETED</span></h2>
+                <p>You are depositing into your own account an amount to verify system integrity and activate full access.</p>
+              </div>
+            </div>
+            <div class="test-amount">
+              <span>TEST AMOUNT</span>
+              <strong>$1,499.00</strong>
+            </div>
+            <button class="primary-btn" type="button" data-modal-target="testModal">COMPLETE TEST</button>
+          </article>
+        </section>
+
+        <article class="panel assets-panel">
+          <div class="section-title">
+            <span aria-hidden="true">≋</span>
+            <h2>SUPPORTED ASSETS</h2>
+          </div>
+
+          <div class="asset-table-wrap">
+            <table class="assets-table">
+              <thead>
+                <tr>
+                  <th>ASSET</th>
+                  <th>AVAILABLE</th>
+                  <th>LOCKED</th>
+                  <th>TOTAL VALUE</th>
+                  <th>24H CHANGE</th>
+                </tr>
+              </thead>
+              <tbody id="assetRows">
+                <tr>
+                  <td colspan="5" class="loading-cell">Loading CoinGecko market data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="view-assets-btn" type="button">VIEW ALL ASSETS</button>
+        </article>
+
+        <article class="panel support-panel">
+          <div class="support-head">
+            <img src="support-icon.png" alt="" />
+            <h2>NEED ASSISTANCE?</h2>
+          </div>
+          <p>Need assistance to check if the agent that redirected you to this site is real? Contact us now.</p>
+          <button class="outline-btn" type="button">CONTACT US NOW</button>
+          <div class="agents-online"><span></span>AGENTS ONLINE</div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span aria-hidden="true">♢</span>
+        © 2026 GFS Portal. All rights reserved.
+      </footer>
+    </main>
+  </div>
+
+  <div class="auth-modal-layer" id="authModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" data-auth-close></div>
+    <section class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="mobileLoginTitle">
+      <button class="modal-close" type="button" data-auth-close aria-label="Close login">×</button>
+      <div class="login-user-icon">●</div>
+      <h2 id="mobileLoginTitle">Welcome Back</h2>
+      <p>Login to access your QFS account</p>
+      <form class="auth-form" data-auth-form novalidate>
+        <label>
+          Email or QFS ID
+          <span class="input-shell">
+            <span aria-hidden="true">□</span>
+            <input type="text" name="username" autocomplete="username" placeholder="Enter your email or QFS ID" />
+          </span>
+        </label>
+        <label>
+          Password
+          <span class="input-shell">
+            <span aria-hidden="true">⌕</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" />
+          </span>
+        </label>
+        <p class="auth-error" data-auth-error role="alert"></p>
+        <button class="primary-btn login-submit" type="submit">LOGIN TO QFS PORTAL</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="withdrawModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-card warning-modal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+      <button class="modal-close" type="button" data-modal-close aria-label="Close modal">×</button>
+      <img class="modal-icon" src="action-icon.png" alt="" />
+      <p class="modal-kicker">WITHDRAWAL LOCKED</p>
+      <h2 id="withdrawTitle">Action Required</h2>
+      <p>Your available balance is currently $0. Complete the required test deposit before withdrawals can be unlocked for this account.</p>
+      <div class="modal-summary">
+        <span>AVAILABLE BALANCE</span>
+        <strong>$0</strong>
+      </div>
+      <button class="primary-btn modal-action" type="button" data-switch-modal="testModal">COMPLETE TEST</button>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="testModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-card test-modal-card" role="dialog" aria-modal="true" aria-labelledby="testTitle">
+      <button class="modal-close" type="button" data-modal-close aria-label="Close modal">×</button>
+      <img class="modal-icon" src="test-deposit-icon.png" alt="" />
+      <p class="modal-kicker">TEST DEPOSIT REQUIRED</p>
+      <h2 id="testTitle">Complete Account Verification</h2>
+      <p>Deposit the test amount into your own account to verify system integrity and activate full access.</p>
+      <div class="modal-summary">
+        <span>TEST AMOUNT</span>
+        <strong>$1,499.00</strong>
+      </div>
+      <div class="modal-details">
+        <div>
+          <span>STATUS</span>
+          <strong>NOT COMPLETED</strong>
+        </div>
+        <div>
+          <span>ACCESS</span>
+          <strong>LOCKED</strong>
+        </div>
+      </div>
+      <button class="primary-btn modal-action" type="button" data-switch-modal="receiveModal">CONTINUE</button>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="receiveModal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <section class="modal-card receive-modal-card" role="dialog" aria-modal="true" aria-labelledby="receiveTitle">
+      <button class="receive-close" type="button" data-modal-close aria-label="Close receive window">×</button>
+      <p class="receive-label">RECEIVE</p>
+      <div class="receive-asset">
+        <div class="receive-coin-icon">$</div>
+        <div>
+          <h2 id="receiveTitle">USDC</h2>
+          <p>Ethereum Network</p>
+        </div>
+      </div>
+      <p class="receive-instructions">Send only USDC to this address on the Ethereum (ERC-20) network</p>
+      <p class="receive-instructions">Sending any other asset may result in permanent loss.</p>
+      <p class="address-label">YOUR USDC ETHEREUM ADDRESS</p>
+      <div class="address-box">
+        <span id="usdcAddress">0xDa2C95111cbC9bc8E4F5ffc98D276362b7ab4a10</span>
+        <button type="button" data-copy-address aria-label="Copy address">▣</button>
+      </div>
+      <div class="qr-frame">
+        <img src="usdc-address.png" alt="QR code" />
+      </div>
+      <p class="scan-note">Scan to copy address</p>
+      <div class="deposit-note">
+        <span aria-hidden="true">ⓘ</span>
+        <p>Minimum deposit: $1.000<br />Deposits are automatically credited after 12 confirmations.</p>
+      </div>
+    </section>
+  </div>
+
+<script src="script.js?v=receive-modal"></script>
+</body>
+</html>
